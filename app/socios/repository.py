@@ -64,6 +64,41 @@ class SocioRepository:
         except sqlite3.Error as exc:
             raise PersistenceError("No fue posible consultar el socio") from exc
 
+    def search(self, texto: str | None = None, estatus: str | None = None) -> list[Socio]:
+        sql = "SELECT * FROM socios"
+        conditions: list[str] = []
+        parameters: list[str] = []
+
+        if texto:
+            conditions.append(
+                """
+                (
+                    nombre_comercial LIKE ?
+                    OR razon_social LIKE ?
+                    OR rfc LIKE ?
+                    OR correo LIKE ?
+                )
+                """
+            )
+            texto_busqueda = f"%{texto}%"
+            parameters.extend([texto_busqueda] * 4)
+
+        if estatus:
+            conditions.append("estatus = ?")
+            parameters.append(estatus)
+
+        if conditions:
+            sql += " WHERE " + " AND ".join(conditions)
+
+        sql += " ORDER BY nombre_comercial ASC"
+
+        try:
+            with self._connect() as connection:
+                rows = connection.execute(sql, tuple(parameters)).fetchall()
+            return [self._to_model(row) for row in rows]
+        except sqlite3.Error as exc:
+            raise PersistenceError("No fue posible consultar los socios") from exc
+
     def exists_rfc(self, rfc: str, exclude_id: int | None = None) -> bool:
         sql = "SELECT 1 FROM socios WHERE rfc = ?"
         parameters: tuple = (rfc,)
