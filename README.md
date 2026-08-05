@@ -3,13 +3,9 @@
 SistemaCLUTIG es una utileria desarrollada con una estructura modular para gestionar socios de CLUTIG. El proyecto utiliza persistencia con SQLite para conservar la informacion de las empresas socias y permitir 
 operaciones de registro, consulta, busqueda, filtro, edicion y baja logica.
 
-## Configuración y Entorno Virtual
 
-Para aislar las dependencias del proyecto y evitar subir archivos innecesarios al repositorio, es **necesario utilizar un entorno virtual**.
 
-**Crear el entorno virtual** (desde la raíz del proyecto):
-   ```powershell
-   python -m venv env
+## Modulos implementados
 
 ### 1. Gestion de Socios
 
