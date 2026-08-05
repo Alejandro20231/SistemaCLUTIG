@@ -1,6 +1,9 @@
 # SistemaCLUTIG
 
-SistemaCLUTIG es una utileria desarrollada con una estructura modular para gestionar socios de CLUTIG. El proyecto utiliza persistencia con SQLite para conservar la informacion de las empresas socias y permitir operaciones de registro, consulta, busqueda, filtro, edicion y baja logica.
+SistemaCLUTIG es una utileria desarrollada con una estructura modular para gestionar socios de CLUTIG. El proyecto utiliza persistencia con SQLite para conservar la informacion de las empresas socias y permitir 
+operaciones de registro, consulta, busqueda, filtro, edicion y baja logica.
+
+
 
 ## Modulos implementados
 
